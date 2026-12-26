@@ -1,14 +1,14 @@
 <template>
   <NuxtLayout>
     <NuxtLoadingIndicator color="#60a5fa" />
-    <UContainer>
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
       <NuxtPage />
       <ContactModal />
-    </UContainer>
+    </div>
   </NuxtLayout>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const metaDef = useDefault('meta')
 useSeoMeta({ ...metaDef })
 </script>

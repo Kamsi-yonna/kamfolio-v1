@@ -24,13 +24,13 @@
                     </article>
                     <img alt="Kamsiyonna Etiobi"
                         class="hover:ring-4 transition-all duration-300 rounded-sm h-12 w-12 sm:h-12 sm:w-12 object-cover"
-                        format="webp" placeholder sizes="48px sm:64px" src="/images/Notion_app_logo.png" />
+                        height="48" src="/images/Notion_app_logo.png" width="48" />
                 </NuxtLink>
             </li>
         </ul>
 
         <div class="flex items-center justify-center mt-6 text-sm">
-            <UButton color="gray" label="All Articles &rarr;" to="/articles" variant="link" />
+            <NuxtLink class="font-medium hover:text-primary" to="/articles">All Articles &rarr;</NuxtLink>
         </div>
     </div>
 </template>

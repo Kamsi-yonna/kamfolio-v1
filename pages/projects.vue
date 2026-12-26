@@ -6,22 +6,13 @@
                 {{ description }}
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols- gap-8 mt-14 ">
+            <div class="grid grid-cols-1 gap-8 mt-14">
                 <div v-for="(project, index) in projects" :key="index" class="project-card">
                     <NuxtLink :to="project.liveSite" external target="_blank">
-                        <UAvatar :alt="project.name" size="md" :src="project.imageUrl"
-                            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out"
-                            :ui="{
-                                rounded: 'rounded-none',
-                                background: 'bg-gray-100 dark:bg-gray-800',
-                                size: {
-                                    md: 'h-full w-full',
-                                    lg: 'h-full w-full',
-                                },
-                                placeholder: 'font-bold text-[80px] leading-none text-gray-500 dark:text-grey-100 truncate'
-                            }" />
+                        <img :alt="`${project.name} home page`" class="absolute inset-0 size-full object-cover object-top-left"
+                            height="600" :loading="index < 2 ? 'eager' : 'lazy'" :src="project.imageUrl" width="1280" />
                         <div
-                            class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 transition-opacity duration-300 ease-in-out">
+                            class="absolute inset-0 bg-linear-to-t/srgb from-gray-900 via-gray-900/40">
                         </div>
                     </NuxtLink>
                     <h3 class="z-10 mt-3 text-2xl font-bold text-white transition-colors duration-300 ease-in-out">
@@ -36,12 +27,12 @@
 
 
             <div
-                class="flex justify-center items-center my-12 space-y-1 sm:flex grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400">
+                class="flex justify-center items-center my-12 max-sm:grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400">
                 <NuxtLink class="flex items-end gap-8 p-4 border border-gray-800 rounded-xl hover:border-primary"
                     to="/lab">
                     <span class="text-sm">
                         That's all for now, head over to my lab</span>
-                        <Icon class="w-6 h-6" name="heroicons:beaker"></Icon>
+                        <Icon class="size-6" name="heroicons:beaker"></Icon>
                 </NuxtLink>
             </div>
         </div>
@@ -65,66 +56,64 @@ const projects = [
         liveSite: 'https://fold-store.netlify.app/'
     },
     {
-        imageUrl: '/projects/architecture-portfolio_preview.png',
+        imageUrl: '/projects/architecture-portfolio_preview.webp',
         name: 'My Architecture Portfolio',
         categories: ['WIX', 'UI Development', 'Frontend Development'],
         liveSite: 'https://etiobikamsi.wixsite.com/kamsiyonna'
     },
     {
-        imageUrl: '/projects/city-distro_preview.png',
+        imageUrl: '/projects/city-distro_preview.webp',
         name: 'City Distro',
         categories: ['webflow', 'UI Development', 'Frontend Development'],
         liveSite: 'https://citydistro.africa/'
     },
     {
-        imageUrl: '/projects/carouselling_preview.png',
+        imageUrl: '/projects/carouselling_preview.webp',
         name: 'Carouselling',
         categories: ['webflow', 'UI Development', 'Frontend Development'],
         liveSite: 'https://kam-caroselling.netlify.app/'
     },
     {
-        imageUrl: '/projects/quicklaw_preview.png',
+        imageUrl: '/projects/quicklaw_preview.webp',
         name: 'Quicklaw',
         categories: ['Webflow', 'UI Development'],
         liveSite: 'https://quicklaw.webflow.io/'
     },
     {
-        imageUrl: '/projects/retna_preview.png',
+        imageUrl: '/projects/retna_preview.webp',
         name: 'Retna',
         categories: ['Webflow', 'UI Development'],
         liveSite: 'https://retna.io/'
     },
     {
-        imageUrl: '/projects/nigerian-mockups_preview.png',
+        imageUrl: '/projects/nigerian-mockups_preview.webp',
         name: 'Nigerian Mockups',
         categories: ['Webflow', 'UI Development', 'Frontend Development'],
         liveSite: 'https://nigerianmockups.com/'
     },
     {
-        imageUrl: '/projects/lytup_preview.png',
+        imageUrl: '/projects/lytup_preview.webp',
         name: 'Lytup',
         categories: ['Webflow', 'UI Development', 'Frontend Development'],
         liveSite: 'https://www.lytup.co/'
     },
     {
-        imageUrl: '/projects/fyree-mag_preview.png',
+        imageUrl: '/projects/fyree-mag_preview.webp',
         name: 'Fyree Mag',
         categories: ['Webflow', 'UI Development'],
         liveSite: 'https://fyrre-mag.webflow.io/'
     },
     {
-        imageUrl: '/projects/hayes-valley_preview.png',
+        imageUrl: '/projects/hayes-valley_preview.webp',
         name: 'Hayes Valley',
         categories: ['Webflow', 'UI Development'],
         liveSite: 'https://hayes-kamsiyonna.webflow.io/'
     },
     {
-        imageUrl: '/projects/horizon-academy_preview.png',
+        imageUrl: '/projects/horizon-academy_preview.webp',
         name: 'Horizon Academy',
         categories: ['HTML/CSS', 'UI Development'],
         liveSite: 'https://kamsi-yonna.github.io/Horizon-Academy/'
     },
 ];
 </script>
-
-<style scoped></style>

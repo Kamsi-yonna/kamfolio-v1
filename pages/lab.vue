@@ -17,20 +17,19 @@
                     <div
                         class="flex-1 border-b border-dashed border-gray-300 dark:border-gray-800 group-hover:border-gray-700">
                     </div>
-                    <UAvatar :alt="project.name" size="md" :src="project.thumbnail"
-                        :ui="{ rounded: 'rounded z-10 relative' }" />
+                    <img alt="" class="size-10 rounded-sm object-cover" height="40" :src="project.thumbnail" width="40" />
                 </NuxtLink>
             </div>
 
 
             <div
-                class="flex justify-center items-center my-24 space-y-1 sm:flex grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400">
+                class="flex justify-center items-center my-24 max-sm:grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400">
                 <NuxtLink class="flex items-end gap-8 p-4 border border-gray-800 rounded-xl hover:border-primary"
                     to="/projects">
                     <span class="text-sm">
                         That's all for now, go and read my articles 
                     </span>
-                    <Icon class="w-6 h-6" name="solar:document-add-outline"></Icon>
+                    <Icon class="size-6" name="solar:document-add-outline"></Icon>
                 </NuxtLink>
             </div>
         </div>

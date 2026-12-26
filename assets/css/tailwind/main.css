@@ -1,3 +1,122 @@
-body {
-  font-family: "Poppins", sans-serif;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+
+  /* The site writes gray, and has always shown the neutral grays */
+  --color-gray-50: var(--color-neutral-50);
+  --color-gray-100: var(--color-neutral-100);
+  --color-gray-200: var(--color-neutral-200);
+  --color-gray-300: var(--color-neutral-300);
+  --color-gray-400: var(--color-neutral-400);
+  --color-gray-500: var(--color-neutral-500);
+  --color-gray-600: var(--color-neutral-600);
+  --color-gray-700: var(--color-neutral-700);
+  --color-gray-800: var(--color-neutral-800);
+  --color-gray-900: var(--color-neutral-900);
+
+  --color-primary: var(--primary);
+  --color-primary-400: var(--color-cyan-400);
+  --color-primary-500: var(--color-cyan-500);
+
+  --animate-pulse: pulse 1.4s ease-in-out infinite;
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.8;
+    }
+  }
+}
+
+:root {
+  --primary: var(--color-cyan-500);
+}
+
+.dark {
+  --primary: var(--color-cyan-400);
+}
+
+@layer base {
+  body {
+    @apply text-black dark:text-white;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* The menu at the top */
+@utility navbar {
+  @apply flex items-center my-4 px-3 text-sm font-medium text-gray-800 rounded-full shadow-lg bg-white/90 shadow-gray-800/5 ring-1 backdrop-blur-sm dark:bg-gray-800/90 dark:text-gray-200 dark:ring-white/20 ring-gray-900/5;
+}
+
+@utility navbar-ul {
+  @apply relative px-3 py-4 flex items-center justify-center transition hover:text-primary-500 dark:hover:text-primary-400;
+}
+
+@utility active-link {
+  @apply absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-primary-500/0 via-primary-500/70 to-primary-500/0 dark:from-primary-400/0 dark:via-primary-400/40 dark:to-primary-400/0;
+}
+
+@utility active-link-circle {
+  @apply absolute size-8 z-0 rounded-full bg-gray-100 dark:bg-white/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+@utility btn-black {
+  @apply inline-flex items-center rounded-md px-2.5 py-1.5 text-sm font-medium shadow-xs text-white bg-gray-900 hover:bg-gray-800 dark:text-gray-900 dark:bg-white dark:hover:bg-gray-100 transition active:scale-x-[0.98] active:scale-y-[0.99];
+}
+
+/* The contact form */
+@utility form-input {
+  @apply block w-full rounded-md px-2.5 py-1.5 text-sm text-gray-900 dark:text-white bg-white dark:bg-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 dark:ring-gray-700 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary;
+}
+
+@utility label-input {
+  @apply block mb-2 text-sm font-medium text-gray-900 dark:text-white;
+}
+
+/* Projects page */
+@utility project-card {
+  @apply w-full mx-auto relative isolate flex flex-col justify-end overflow-hidden rounded-xl px-4 pb-4 pt-48 border border-gray-800 dark:border-gray-100 transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg hover:border-primary;
+}
+
+/* Slides up from the bottom on phones, and fades in at the center on bigger screens */
+.contact-dialog {
+  @apply m-0 mt-auto w-full max-w-none sm:m-auto sm:max-w-lg p-0 rounded-t-2xl sm:rounded-xl bg-white dark:bg-gray-900 shadow-xl opacity-0 translate-y-full sm:translate-y-0 sm:scale-x-95;
+  transition: opacity 0.2s, translate 0.2s, scale 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+.contact-dialog[open] {
+  @apply opacity-100 translate-y-0 sm:scale-x-100;
+}
+
+@starting-style {
+  .contact-dialog[open] {
+    @apply opacity-0 translate-y-full sm:translate-y-0 sm:scale-x-95;
+  }
+}
+
+.contact-dialog::backdrop {
+  background-color: rgb(9 13 32 / 0.275);
+}
+
+html:has(.contact-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
 }

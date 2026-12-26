@@ -25,16 +25,12 @@
           <div
             class="flex-1 border-b border-dashed border-gray-300 dark:border-gray-800 group-hover:border-gray-700"
           ></div>
-          <UAvatar
-            :alt="project.name"
-            size="md"
-            :src="getFavicon(project.url)"
-          />
+          <SiteLogo :name="project.name" :src="getFavicon(project.url)" />
         </NuxtLink>
       </div>
 
       <div
-        class="flex justify-center items-center my-24 space-y-1 sm:flex grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400"
+        class="flex justify-center items-center my-24 max-sm:grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400"
       >
         <NuxtLink
           class="flex items-end gap-8 p-4 border border-gray-800 rounded-xl hover:border-primary"
@@ -43,7 +39,7 @@
           <span class="text-sm">
             That's all for now, check out my projects
           </span>
-          <Icon class="w-6 h-6" name="solar:folder-with-files-outline"></Icon>
+          <Icon class="size-6" name="solar:folder-with-files-outline"></Icon>
         </NuxtLink>
       </div>
     </div>

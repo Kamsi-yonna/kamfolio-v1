@@ -1,0 +1,4 @@
+# How Netlify builds and publishes the site. Every page is built ahead of time
+[build]
+command = "pnpm generate"
+publish = "dist"
