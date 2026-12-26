@@ -59,6 +59,12 @@ useSeoMeta({
 
 const projects = [
     {
+        imageUrl: '/projects/fold_preview.webp',
+        name: 'FOLD',
+        categories: ['Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
+        liveSite: 'https://fold-store.netlify.app/'
+    },
+    {
         imageUrl: '/projects/architecture-portfolio_preview.png',
         name: 'My Architecture Portfolio',
         categories: ['WIX', 'UI Development', 'Frontend Development'],
