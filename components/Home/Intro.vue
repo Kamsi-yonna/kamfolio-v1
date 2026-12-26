@@ -6,15 +6,27 @@
                 fetchpriority="high" height="96" src="/images/profile.webp" width="96" />
         </HoverLabel>
         <h1 class="text-xl font-bold tracking-tight text-gray-800 dark:text-gray-100">Hey there!</h1>
-        <p class="text-gray-900 dark:text-gray-400 font-light">
-            My name is
-            <span class="text-primary animate-pulse">Kamsiyonna</span>
-            , a self-motivated & curious developer based in the vibrant city of Lagos, Nigeria.
+        <p class="text-gray-900 dark:text-gray-400">
+            My name is <span class="text-primary animate-pulse">Kamsiyonna</span>.
         </p>
         <p class="text-gray-900 dark:text-gray-400">
-            I specialize in creating interesting interfaces and building solutions that are not only functional but also
-            enhance user experiences. My goal is to contribute to projects that make a difference and collaborate with
-            others to discover innovative approaches to problem-solving.
+            I've been drawing floor plans since I was little. I'd sit there working out who walks where: in through the
+            door, past the kitchen, then what? At night I'd stay up far too late reading about Frank Lloyd Wright, Zaha
+            Hadid and Mies van der Rohe, and staring at their buildings.
+        </p>
+        <p class="text-gray-900 dark:text-gray-400">
+            So I studied <NuxtLink class="underline text-primary" to="/architecture">architecture</NuxtLink>, and I currently practice it.
+            I have loved her ever since, and I always will.
+        </p>
+        <p class="text-gray-900 dark:text-gray-400">
+            Then came 2020. We were all locked indoors, everyone was talking about tech, and I didn't want to be left
+            behind. So I took up space in it. I went for front-end, because it was still design. It went better than
+            planned: soon I was building websites and getting paid for it.
+        </p>
+        <p class="text-gray-900 dark:text-gray-400">
+            Today I chase both. I lead
+            <a class="underline text-primary" href="https://uloobi.com/" rel="noopener" target="_blank">Ulo Obi Design Studio</a>,
+            and when I'm not designing spaces, I'm building <NuxtLink class="underline text-primary" to="/projects">websites</NuxtLink> for clients.
         </p>
         <p class="text-gray-900 dark:text-gray-400">
             My work is guided by a commitment to user-centered design, where the needs and experiences of users are
@@ -22,13 +34,9 @@
             to create impactful solutions, and embracing agility to navigate challenges effectively.
         </p>
         <p class="text-gray-900 dark:text-gray-400">
-            Besides being a software engineer, I'm also an
-            <NuxtLink class="underline text-primary" to="/architecture">architect</NuxtLink>, and I run
-            <a class="underline text-primary" href="https://uloobi.com/" rel="noopener" target="_blank">Ulo Obi Design Studio</a>
-            here in Lagos.<br>
-            I enjoy reading, swimming, playing card games, and listening to
-            <NuxtLink class="underline text-primary" to="/music">music</NuxtLink>. I also have a
-            penchant for learning random things, which keeps my curiosity alive and fuels my creativity.
+            Spare time? Hardly. But in the moments I steal between work, I read, I swim, and I eat at Mega Chicken, my
+            favourite spot. And there's <NuxtLink class="underline text-primary" to="/music">music</NuxtLink>: I don't just listen to it,
+            I study it. I also have a penchant for learning random things, which keeps my curiosity alive and fuels my creativity.
         </p>
     </div>
 </template>
