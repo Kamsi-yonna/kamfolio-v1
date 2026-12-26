@@ -56,6 +56,12 @@ const projects = [
         liveSite: 'https://fold-store.netlify.app/'
     },
     {
+        imageUrl: '/projects/ulo-obi_preview.webp',
+        name: 'Ulo Obi',
+        categories: ['Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
+        liveSite: 'https://uloobi.com/'
+    },
+    {
         imageUrl: '/projects/architecture-portfolio_preview.webp',
         name: 'My Architecture Portfolio',
         categories: ['WIX', 'UI Development', 'Frontend Development'],
