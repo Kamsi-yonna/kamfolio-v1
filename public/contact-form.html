@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Netlify reads this file to learn which form the site has. The form that people see is components/Modals/ContactModal.vue, and both need the same field names -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="noindex" name="robots" />
+        <title>Contact form</title>
+    </head>
+    <body>
+        <form data-netlify="true" hidden method="POST" name="contact" netlify-honeypot="website">
+            <input name="subject" type="hidden" />
+            <input name="name" type="text" />
+            <input name="email" type="email" />
+            <textarea name="message"></textarea>
+            <input name="website" type="text" />
+        </form>
+    </body>
+</html>
