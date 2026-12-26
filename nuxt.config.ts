@@ -15,7 +15,7 @@ export default defineNuxtConfig({
     "~/assets/css/tailwind/main.css",
   ],
 
-  components: ["~/components/Modals", "~/components/Home", "~/components/Shared", "~/components/Games"],
+  components: ["~/components/Modals", "~/components/Home", "~/components/Shared", "~/components/Games", "~/components/Music"],
 
   app: {
     pageTransition: { name: "page", mode: "out-in" },
@@ -43,6 +43,8 @@ export default defineNuxtConfig({
   // Every page is built ahead of time, so there is no server to wait for
   nitro: {
     prerender: { crawlLinks: true, routes: ["/"] },
+    // While you work on the site, the music page asks the live site what is playing
+    devProxy: { "/api": { target: "https://kamfolio.netlify.app/api", changeOrigin: true } },
   },
 
   vite: { plugins: [tailwindcss()] },
