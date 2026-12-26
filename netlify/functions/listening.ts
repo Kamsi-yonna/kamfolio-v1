@@ -25,6 +25,7 @@ const toSong = (track: SpotifyTrack): Song => ({
     artist: track.artists.map(({ name }) => name).join(', '),
     // They come widest first, and the smallest one that is still sharp is enough
     cover: (track.album.images.findLast(({ width }) => (width ?? 0) >= 200) ?? track.album.images[0])?.url ?? '',
+    largeCover: track.album.images[0]?.url ?? '',
     length: track.duration_ms
 })
 

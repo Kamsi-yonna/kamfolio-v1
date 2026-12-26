@@ -1,5 +1,6 @@
 <template>
-    <img v-if="record.sleeve" alt="" class="block size-full" height="520" :src="`/records/${record.sleeve}.webp`" width="520" />
+    <img v-if="record.cover" alt="" class="block size-full bg-gray-800 object-cover" height="640" sizes="200px" :src="record.cover" :srcset="record.largeCover ? `${record.cover} 300w, ${record.largeCover} 640w` : undefined" width="640" />
+    <img v-else-if="record.sleeve" alt="" class="block size-full" height="520" :src="`/records/${record.sleeve}.webp`" width="520" />
     <span v-else class="@container relative block size-full text-left">
         <svg aria-hidden="true" class="block size-full" viewBox="0 0 800 800"><SleeveDrawing :art="art" /></svg>
         <span class="absolute inset-x-[7cqw] top-[6.5cqw]">

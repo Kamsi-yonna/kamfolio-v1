@@ -4,8 +4,9 @@ export interface Song {
     id: string
     title: string
     artist: string
-    // The link to its cover
+    // The links to its cover, and to a sharper one
     cover: string
+    largeCover: string
     // In milliseconds
     length: number
 }

@@ -3,7 +3,7 @@
         <!-- On phones the crate slides sideways -->
         <TransitionGroup ref="list" class="record-crate-list flex overflow-x-auto px-5 pt-14 pb-3 lg:overflow-visible" name="record-crate" tag="ul">
             <li v-for="(record, index) in records" :key="recordKey(record)" class="record-crate-item shrink-0" :data-record="recordKey(record)" :style="{ translate: lifted >= 0 && index > lifted ? 'var(--make-room)' : '0', transitionDelay: isRising ? `${index * 50}ms` : undefined }">
-                <button :aria-label="record.spotify ? `Put on ${record.title}, ${record.artist}` : `Number 1. ${record.title}`" :aria-pressed="recordKey(record) === current" class="record-crate-sleeve relative block aspect-square w-full overflow-hidden rounded-sm shadow-lg ring-1 ring-black/40 transition-transform duration-300 dark:ring-white/15"
+                <button :aria-label="record.spotify ? `Put on ${record.title}, ${record.artist}` : `Number 1. ${record.title}`" :aria-pressed="recordKey(record) === current" :title="`${record.title}, ${record.artist}`" class="record-crate-sleeve relative block aspect-square w-full overflow-hidden rounded-sm shadow-lg ring-1 ring-black/40 transition-transform duration-300 dark:ring-white/15"
                     :class="{ 'record-crate-current': recordKey(record) === current, 'record-crate-shake': recordKey(record) === shaking}" type="button"
                     @blur="lifted = -1" @click="emit('pick', record, $event.currentTarget as HTMLElement)" @focus="lifted = index" @mouseenter="lifted = index" @mouseleave="lifted = -1">
                     <RecordSleeve :record="record" />

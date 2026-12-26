@@ -43,33 +43,26 @@
 
         <template v-if="isLive">
             <section class="mt-20">
-                <h2 class="story-heading">Just played</h2>
-                <ul class="mt-3">
-                    <MusicRow v-for="item in justPlayed" :key="recordKey(item)" :detail="item.artist" :is-current="isCurrent(item)" :is-live="isNow(item)" :record="item" :when="noteOf(item)" @pick="putOn(item, $event)" />
-                </ul>
+                <div class="flex items-center justify-between">
+                    <h2 class="story-heading">Just played</h2>
+                    <ViewSwitch v-model="view" :options="['shelf', 'list']" />
+                </div>
+                <MusicRecords :current="currentKey" :detail-of="item => isNow(item) ? 'Listening now' : item.artist" :records="justPlayed" :view="view" :when-of="noteOf" @pick="putOn" />
             </section>
 
             <section v-if="onRepeat.length" class="mt-20">
                 <h2 class="story-heading">On repeat these four weeks</h2>
-                <ol class="mt-3">
-                    <MusicRow v-for="item in onRepeat" :key="recordKey(item)" :detail="item.artist" :is-current="isCurrent(item)" :record="item" @pick="putOn(item, $event)" />
-                </ol>
+                <MusicRecords :current="currentKey" :records="onRepeat" :view="view" @pick="putOn" />
             </section>
         </template>
 
         <section class="mt-24">
-            <h2 class="story-heading mb-6">My {{ musicYear.year }}</h2>
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="story-heading">My {{ musicYear.year }}</h2>
+                <ViewSwitch v-if="!isLive" v-model="view" :options="['shelf', 'list']" />
+            </div>
             <MusicYear :minutes="musicYear.minutes" :year="musicYear.year" />
-            <ol class="mt-12">
-                <MusicRow v-for="item in yearSongs" :key="recordKey(item)" :detail="item.artist" :is-current="isCurrent(item)" :is-shaking="shaking === recordKey(item)" :record="item" @pick="putOn(item, $event)" />
-            </ol>
-        </section>
-
-        <section class="mt-20">
-            <h2 class="story-heading">The favourites</h2>
-            <ul class="mt-3">
-                <MusicRow v-for="item in favourites" :key="recordKey(item)" :detail="item.note" :is-current="isCurrent(item)" :record="item" @pick="putOn(item, $event)" />
-            </ul>
+            <MusicRecords class="mt-12" :current="currentKey" :records="yearSongs" :shaking="shaking" :view="view" @pick="putOn" />
         </section>
 
         <section class="mt-20">
@@ -99,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import type { MusicView } from '~/components/Shared/ViewSwitch.vue'
 import type { Song } from '~/data/listening'
 import { type MusicRecord, musicYear, records } from '~/data/music'
 
@@ -108,7 +102,9 @@ usePageSeo({
 })
 
 const yearSongs = records.filter(({ rank }) => rank)
-const favourites = records.filter(({ rank }) => !rank)
+
+// Stays the same when you come back to the page
+const view = useState<MusicView>('music-view', () => 'shelf')
 
 // What is on my Spotify
 const { status, listening, checkedAt, liveProgress } = useListening()
@@ -122,6 +118,7 @@ const toRecord = (song: Song, rank?: number): MusicRecord => ({
     rank,
     spotify: `track/${song.id}`,
     cover: song.cover,
+    largeCover: song.largeCover,
     // Songs from my year keep their own sleeve
     sleeve: records.find(({ spotify }) => spotify === `track/${song.id}`)?.sleeve
 })
@@ -150,6 +147,7 @@ const noteOf = (item: MusicRecord) => {
 // The record on the turntable
 const record = shallowRef(records.find(({ spotify }) => spotify)!)
 const isCurrent = (item: MusicRecord) => !isChecking.value && recordKey(item) === recordKey(record.value)
+const currentKey = computed(() => isChecking.value ? '' : recordKey(record.value))
 const isOnNow = computed(() => isNow(record.value))
 const note = computed(() => {
     if (record.value.note)
@@ -289,10 +287,12 @@ const showTurnTable = () => {
 
 // When my song changes, the turntable changes with it, unless the visitor has put something else on
 let isFollowing = true
+let hasSong = false
 watch(listening, () => {
     // With nothing playing, the first answer puts on the last song
-    const next = nowRecord.value ?? (record.value.cover ? undefined : justPlayed.value[0])
-    if (!next || !isFollowing || isCurrent(next) || hasSound.value || flying.value)
+    const next = nowRecord.value ?? (hasSong ? undefined : justPlayed.value[0])
+    hasSong = true
+    if (!next || !isFollowing || currentKey.value === recordKey(next) || hasSound.value || flying.value)
         return
     if (!nowRecord.value) {
         record.value = next
