@@ -47,7 +47,8 @@ const items = [
     { name: 'Home', path: '/', icon: 'solar:home-smile-outline' },
     { name: 'Projects', path: '/projects', icon: 'solar:folder-with-files-outline' },
     { name: 'Lab', path: '/lab', icon: 'heroicons:beaker' },
-    { name: 'Articles', path: '/articles', icon: 'solar:document-add-outline' }
+    { name: 'Articles', path: '/articles', icon: 'solar:document-add-outline' },
+    { name: 'Music', path: '/music', icon: 'solar:music-note-outline' }
 ]
 
 // Works for /projects, /projects/ and the old /Projects links

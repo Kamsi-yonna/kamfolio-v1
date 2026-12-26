@@ -50,7 +50,7 @@
 const description =
   "Explore a diverse collection of articles pertaining to my career insights and just life as I perceive it or percieved by others.";
 
-useSeoMeta({
+usePageSeo({
   title: "Articles | Kamsiyonna",
   description,
 });

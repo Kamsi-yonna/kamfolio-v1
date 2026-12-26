@@ -48,7 +48,7 @@ if (!found)
 
 const game = found
 
-useSeoMeta({
+usePageSeo({
     title: `${game.name} | Kamsiyonna`,
     description: game.description
 })

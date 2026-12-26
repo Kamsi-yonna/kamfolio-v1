@@ -12,8 +12,7 @@
 </template>
 
 <script setup lang="ts">
-const metaDef = useDefault('meta')
-useSeoMeta({ ...metaDef })
+usePageSeo()
 
 // The games get more room
 const route = useRoute()

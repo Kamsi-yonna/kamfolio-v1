@@ -41,7 +41,7 @@
             <div
                 class="flex justify-center items-center my-24 max-sm:grid grid-cols-1 gap-3 text-gray-900 dark:text-gray-400">
                 <NuxtLink class="flex items-end gap-8 p-4 border border-gray-800 rounded-xl hover:border-primary"
-                    to="/projects">
+                    to="/articles">
                     <span class="text-sm">
                         That's all for now, go and read my articles 
                     </span>
@@ -58,7 +58,7 @@ import { labGames } from '~/data/games'
 const description =
     'Explore my Lab – a creative space for experimental UI integrations, playful API exploration, and various raw projects. These works showcase my personal exploration and passion for innovation in a casual, unpolished form.'
 
-useSeoMeta({
+usePageSeo({
     title: 'Lab | Kamsiyonna',
     description
 })

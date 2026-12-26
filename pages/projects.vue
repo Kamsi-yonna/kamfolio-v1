@@ -8,20 +8,22 @@
 
             <div class="grid grid-cols-1 gap-8 mt-14">
                 <div v-for="(project, index) in projects" :key="index" class="project-card">
-                    <NuxtLink :to="project.liveSite" external target="_blank">
+                    <!-- Projects with a story open it. The rest open the live site -->
+                    <NuxtLink class="absolute inset-0" :aria-label="project.story ? `Read the ${project.name} story` : `Visit ${project.name}`" v-bind="project.story ? { to: project.story } : { to: project.liveSite, external: true, target: '_blank' }">
                         <img :alt="`${project.name} home page`" class="absolute inset-0 size-full object-cover object-top-left"
                             height="600" :loading="index < 2 ? 'eager' : 'lazy'" :src="project.imageUrl" width="1280" />
                         <div
                             class="absolute inset-0 bg-linear-to-t/srgb from-gray-900 via-gray-900/40">
                         </div>
                     </NuxtLink>
-                    <h3 class="z-10 mt-3 text-2xl font-bold text-white transition-colors duration-300 ease-in-out">
+                    <h3 class="pointer-events-none z-10 mt-3 text-2xl font-bold text-white transition-colors duration-300 ease-in-out">
                         {{ project.name }}</h3>
-                    <div class="z-10 gap-y-1 overflow-hidden text-[12px] leading-6 text-gray-300">
+                    <div class="pointer-events-none z-10 gap-y-1 overflow-hidden text-[12px] leading-6 text-gray-300">
                         <span v-for="(category, catIndex) in project.categories" :key="catIndex">
                             {{ category }}<span v-if="catIndex < project.categories.length - 1"> &#x2022; </span>
                         </span>
                     </div>
+                    <span v-if="project.story" class="pointer-events-none z-10 mt-2 text-sm font-medium text-white">Read the story →</span>
                 </div>
             </div>
 
@@ -43,29 +45,33 @@
 const description =
     'Discover my projects – a showcase of realistic and accomplished endeavors. Explore a curated collection of projects that I have been involved in which reflect my expertise and pride in various tech projects developed over the years.'
 
-useSeoMeta({
+usePageSeo({
     title: 'Projects | Kamsiyonna',
     description
 })
 
-const projects = [
+interface Project {
+    imageUrl: string
+    name: string
+    categories: string[]
+    liveSite: string
+    story?: string
+}
+
+const projects: Project[] = [
     {
         imageUrl: '/projects/fold_preview.webp',
         name: 'FOLD',
         categories: ['Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
-        liveSite: 'https://fold-store.netlify.app/'
+        liveSite: 'https://fold-store.netlify.app/',
+        story: '/projects/fold'
     },
     {
         imageUrl: '/projects/ulo-obi_preview.webp',
         name: 'Ulo Obi',
-        categories: ['Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
-        liveSite: 'https://uloobi.com/'
-    },
-    {
-        imageUrl: '/projects/architecture-portfolio_preview.webp',
-        name: 'My Architecture Portfolio',
-        categories: ['WIX', 'UI Development', 'Frontend Development'],
-        liveSite: 'https://etiobikamsi.wixsite.com/kamsiyonna'
+        categories: ['My architecture studio', 'Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
+        liveSite: 'https://uloobi.com/',
+        story: '/projects/ulo-obi'
     },
     {
         imageUrl: '/projects/city-distro_preview.webp',

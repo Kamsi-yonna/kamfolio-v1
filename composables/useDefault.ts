@@ -1,13 +1,15 @@
+// The live address. Shared links need the full address of their picture, so change it here if the site moves
+export const siteUrl = 'https://kamfolio.netlify.app'
+
 const defaults = {
   empty: {},
 
   meta: {
     title: 'Kamsiyonna Etiobi',
-    ogTitle: 'Kamsiyonna Etiobi',
     description:
-      "Hello, I'm Kamsiyonna, a web developer based in Lagos, Nigeria. I specialize in crafting seamless web experiences to simplify life's complexities. Explore my portfolio to discover a diverse range of projects and creations. This is the V1 of my portfolio, showcasing my skills in Nuxt.js, TypeScript, Tailwind CSS, and DaisyUI. Dive into the world of web development with me!",
-    twitterCard: 'summary_large_image'
-  } as Parameters<typeof useSeoMeta>[0]
+      "I'm Kamsiyonna, an architect and software engineer in Lagos. Here are the websites I've built, the studio I run, a few games and a lot of music.",
+    image: '/share.jpg'
+  }
 }
 
 type DefaultKeys = keyof typeof defaults

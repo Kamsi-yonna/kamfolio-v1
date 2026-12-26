@@ -22,11 +22,11 @@
             to create impactful solutions, and embracing agility to navigate challenges effectively.
         </p>
         <p class="text-gray-900 dark:text-gray-400">
-            Asides being s software engineer, I'm also an
-            <a class="underline text-primary" href="https://etiobikamsi.wixsite.com/kamsiyonna" target="_blank">
-                Architect.<br>
-            </a>I enjoy reading, swimming, playing card games, and listening to
-            music. I also have a
+            Besides being a software engineer, I'm also an architect, and I run
+            <a class="underline text-primary" href="https://uloobi.com/" rel="noopener" target="_blank">Ulo Obi Design Studio</a>
+            here in Lagos.<br>
+            I enjoy reading, swimming, playing card games, and listening to
+            <NuxtLink class="underline text-primary" to="/music">music</NuxtLink>. I also have a
             penchant for learning random things, which keeps my curiosity alive and fuels my creativity.
         </p>
     </div>
