@@ -47,6 +47,10 @@ const colorMode = useColorMode()
 const names = computed(() => props.records.map(recordKey).join())
 const currentIndex = computed(() => props.records.findIndex(record => recordKey(record) === props.current))
 
+// What the shelf looks like now. When this changes, it has to be built again
+const lookNow = () => [colorMode.value, names.value, shelf.value?.clientWidth].join()
+let builtLook = ''
+
 // Three.js only comes in when a shelf is about to be seen
 const build = async () => {
     try {
@@ -58,6 +62,7 @@ const build = async () => {
         // The picture is a bit bigger than the shelf, to leave room for the shadows
         const style = getComputedStyle(element)
         const spill = Number.parseFloat(style.getPropertyValue('--spill'))
+        const above = Number.parseFloat(style.getPropertyValue('--above'))
         const front = Number.parseFloat(style.getPropertyValue('--front'))
         const box = element.getBoundingClientRect()
         const sleeves = props.records.map((_, index) => {
@@ -68,22 +73,22 @@ const build = async () => {
 
         scene.value?.remove()
         const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        const place = { width: box.width + spill * 2, height: box.height, shelfTop: bottom, shelfFront: front, left: spill, right: box.width + spill, sleeves }
+        const place = { width: box.width + spill * 2, height: box.height + above, shelfTop: bottom + above, shelfFront: front, left: spill, right: box.width + spill, sleeves }
         scene.value = createShelfScene(canvas.value, props.records, place, colorMode.value === 'dark', isStill)
         scene.value.play(currentIndex.value)
         scene.value.open()
         isReady.value = true
-        builtWidth = box.width
+        builtLook = lookNow()
     }
     catch {
         // No 3D in this browser, so the flat shelf stays
         scene.value = undefined
         isReady.value = false
+        builtLook = lookNow()
     }
 }
 
 let isSeen = false
-let builtWidth = 0
 let observer: IntersectionObserver | undefined
 
 const follow = (event: PointerEvent) => {
@@ -102,8 +107,9 @@ const lean = () => {
     const way = 1 - (box.top + box.height) / (window.innerHeight + box.height)
     scene.value.follow({ x: way * box.width, y: box.height * 0.4 })
 }
-const onResize = () => {
-    if (isSeen && shelf.value && Math.abs(shelf.value.clientWidth - builtWidth) > 1)
+// A shelf that is out of sight waits, and catches up when it comes back
+const refresh = () => {
+    if (isSeen && builtLook !== lookNow())
         build()
 }
 
@@ -115,42 +121,40 @@ onMounted(() => {
         window[change]('scroll', lean, { passive: true })
         document.documentElement[change]('pointerleave', letGo)
         if (isSeen)
-            void (scene.value ? onResize() : build())
+            refresh()
         else
             scene.value?.rest()
     }, { rootMargin: '150px' })
     observer.observe(shelf.value!)
-    window.addEventListener('resize', onResize)
+    window.addEventListener('resize', refresh)
 })
 onBeforeUnmount(() => {
     observer?.disconnect()
     isSeen = false
     window.removeEventListener('pointermove', follow)
     window.removeEventListener('scroll', lean)
-    window.removeEventListener('resize', onResize)
+    window.removeEventListener('resize', refresh)
     document.documentElement.removeEventListener('pointerleave', letGo)
     scene.value?.remove()
 })
 
 watch(currentIndex, index => scene.value?.play(index))
-watch([names, () => colorMode.value], () => {
-    if (scene.value)
-        build()
-}, { flush: 'post' })
+watch([names, () => colorMode.value], refresh, { flush: 'post' })
 </script>
 
 <style scoped>
 .record-shelf {
     --spill: 16;
     --front: 44;
-    padding: 2.5rem 0.75rem 5rem;
+    --above: 40;
+    padding: .2rem 0.75rem 5rem;
 }
 
 .record-shelf canvas {
-    inset-block: 0;
+    top: calc(var(--above) * -1px);
     left: calc(var(--spill) * -1px);
     width: calc(100% + var(--spill) * 2px);
-    height: 100%;
+    height: calc(100% + var(--above) * 1px);
 }
 
 .record-shelf ul {
