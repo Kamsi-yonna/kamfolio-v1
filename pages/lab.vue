@@ -6,6 +6,22 @@
                 {{ description }}
             </p>
 
+            <h2 class="mt-14 uppercase text-xs font-semibold text-gray-900 dark:text-gray-400">Games</h2>
+            <NuxtLink v-for="game in labGames" :key="game.slug" class="flex items-end gap-4 group p-2 -mx-2 mt-6 rounded-lg"
+                :to="`/lab/${game.slug}`">
+                <div class="max-w-sm">
+                    <h3 class="text-sm group-hover:text-primary">{{ game.name }}</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm">{{ game.description }}</p>
+                </div>
+                <div
+                    class="flex-1 border-b border-dashed border-gray-300 dark:border-gray-800 group-hover:border-gray-700">
+                </div>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-sm border border-gray-300 dark:border-gray-700 group-hover:border-primary group-hover:text-primary">
+                    <Icon aria-hidden="true" class="size-6" :name="game.icon" />
+                </span>
+            </NuxtLink>
+
+            <h2 class="mt-14 uppercase text-xs font-semibold text-gray-900 dark:text-gray-400">Experiments</h2>
             <div v-for="(project, id) in displayedProjects" :key="id">
                 <NuxtLink class="flex items-end gap-4 group p-2 -m-2 mt-8 rounded-lg" external target="_blank"
                     :to="project.url">
@@ -37,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+import { labGames } from '~/data/games'
+
 const description =
     'Explore my Lab – a creative space for experimental UI integrations, playful API exploration, and various raw projects. These works showcase my personal exploration and passion for innovation in a casual, unpolished form.'
 

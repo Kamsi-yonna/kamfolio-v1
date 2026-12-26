@@ -1,9 +1,12 @@
 <template>
   <NuxtLayout>
     <NuxtLoadingIndicator color="#60a5fa" />
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
-      <NuxtPage />
-      <ContactModal />
+    <div class="mx-auto px-4 sm:px-6 lg:px-8" :class="isGame ? 'max-w-5xl' : 'max-w-2xl'">
+      <!-- The page needs its own wrapper, because the contact part next to it comes and goes -->
+      <div>
+        <NuxtPage />
+      </div>
+      <ContactModal v-if="!isGame" />
     </div>
   </NuxtLayout>
 </template>
@@ -11,6 +14,10 @@
 <script setup lang="ts">
 const metaDef = useDefault('meta')
 useSeoMeta({ ...metaDef })
+
+// The games get more room
+const route = useRoute()
+const isGame = computed(() => !!route.params.game)
 </script>
 
 <style>

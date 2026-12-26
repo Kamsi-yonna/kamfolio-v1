@@ -15,7 +15,7 @@ export default defineNuxtConfig({
     "~/assets/css/tailwind/main.css",
   ],
 
-  components: ["~/components/Modals", "~/components/Home", "~/components/Shared"],
+  components: ["~/components/Modals", "~/components/Home", "~/components/Shared", "~/components/Games"],
 
   app: {
     pageTransition: { name: "page", mode: "out-in" },
@@ -35,7 +35,9 @@ export default defineNuxtConfig({
   icon: {
     provider: "none",
     cssLayer: "base", // lets size classes such as size-6 win
-    clientBundle: { scan: true },
+    clientBundle: {
+      scan: { globInclude: ["**/*.vue", "data/**/*.ts"], globExclude: ["node_modules", ".*", "dist"] },
+    },
   },
 
   // Every page is built ahead of time, so there is no server to wait for

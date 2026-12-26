@@ -53,7 +53,7 @@ const items = [
 // Works for /projects, /projects/ and the old /Projects links
 const route = useRoute()
 const currentPath = computed(() => route.path.toLowerCase().replace(/\/$/, '') || '/')
-const isActive = (path: string) => currentPath.value === path
+const isActive = (path: string) => currentPath.value === path || (path !== '/' && currentPath.value.startsWith(`${path}/`))
 
 const colorMode = useColorMode()
 const toggleTheme = () => {
