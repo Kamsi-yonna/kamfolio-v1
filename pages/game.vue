@@ -37,7 +37,9 @@ const gameComponents: Record<string, Component> = {
     'sudoku': defineAsyncComponent(() => import('~/components/Games/SudokuGame.vue')),
     'go-to-market': defineAsyncComponent(() => import('~/components/Games/MarketGame.vue')),
     'x-and-o': defineAsyncComponent(() => import('~/components/Games/TicTacToeGame.vue')),
-    'maze': defineAsyncComponent(() => import('~/components/Games/MazeGame.vue'))
+    'maze': defineAsyncComponent(() => import('~/components/Games/MazeGame.vue')),
+    'numbre': defineAsyncComponent(() => import('~/components/Games/NumbreGame.vue')),
+    'guess-king': defineAsyncComponent(() => import('~/components/Games/GuessKingGame.vue'))
 }
 
 const route = useRoute()

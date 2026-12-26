@@ -59,7 +59,7 @@
 }
 
 @utility navbar-ul {
-  @apply relative px-3 py-4 flex items-center justify-center transition hover:text-primary-500 dark:hover:text-primary-400;
+  @apply relative px-2 min-[25rem]:px-3 py-4 flex items-center justify-center transition hover:text-primary-500 dark:hover:text-primary-400;
 }
 
 @utility active-link {
@@ -126,6 +126,34 @@
   background-color: rgb(9 13 32 / 0.275);
 }
 
+/* The big picture on the Architecture page */
+.picture-viewer {
+  @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-black/95 text-white opacity-0;
+  transition: opacity 0.25s, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+.picture-viewer[open] {
+  @apply flex opacity-100;
+}
+
+.picture-viewer-image {
+  animation: picture-in 0.35s ease-out;
+}
+
+@keyframes picture-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@starting-style {
+  .picture-viewer[open] {
+    @apply opacity-0;
+  }
+}
+
+html:has(.picture-viewer[open]),
 html:has(.contact-dialog[open]) {
   overflow: hidden;
 }

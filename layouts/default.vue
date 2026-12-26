@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div ref="headerRef" class="fixed top-0 w-full z-50" :style="styles">
+        <div ref="headerRef" class="fixed top-0 w-full z-50 [view-transition-name:site-menu]" :style="styles">
             <nav aria-label="Main" class="mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
                 <ul class="navbar">
                     <li v-for="item in items" :key="item.path">
@@ -46,6 +46,7 @@ const { styles } = useFixedHeader(headerRef)
 const items = [
     { name: 'Home', path: '/', icon: 'solar:home-smile-outline' },
     { name: 'Projects', path: '/projects', icon: 'solar:folder-with-files-outline' },
+    { name: 'Architecture', path: '/architecture', icon: 'solar:ruler-pen-outline' },
     { name: 'Lab', path: '/lab', icon: 'heroicons:beaker' },
     { name: 'Articles', path: '/articles', icon: 'solar:document-add-outline' },
     { name: 'Music', path: '/music', icon: 'solar:music-note-outline' }

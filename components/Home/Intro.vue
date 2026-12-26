@@ -22,7 +22,8 @@
             to create impactful solutions, and embracing agility to navigate challenges effectively.
         </p>
         <p class="text-gray-900 dark:text-gray-400">
-            Besides being a software engineer, I'm also an architect, and I run
+            Besides being a software engineer, I'm also an
+            <NuxtLink class="underline text-primary" to="/architecture">architect</NuxtLink>, and I run
             <a class="underline text-primary" href="https://uloobi.com/" rel="noopener" target="_blank">Ulo Obi Design Studio</a>
             here in Lagos.<br>
             I enjoy reading, swimming, playing card games, and listening to
