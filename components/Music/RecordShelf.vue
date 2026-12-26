@@ -99,7 +99,6 @@ const follow = (event: PointerEvent) => {
 }
 const letGo = () => scene.value?.follow(undefined)
 
-// Phones have no cursor, so there the records lean with the scrolling
 const lean = () => {
     if (!scene.value || !shelf.value || !window.matchMedia('(hover: none)').matches)
         return

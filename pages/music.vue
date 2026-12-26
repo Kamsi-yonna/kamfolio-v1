@@ -8,7 +8,7 @@
                 <template v-else>Dig through my crate</template>
             </h2>
             <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 lg:-mx-44 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                <TurnTable ref="turnTable" :is-empty="isEmpty || isChecking || !record.spotify" :is-playing="isPlaying" :is-spinning="isPlaying || isOnNow" :progress="isPlaying ? progress : liveProgress" :record="record" @press="press" />
+                <TurnTable ref="turnTable" :is-empty="isEmpty || isChecking || !record.spotify" :is-playing="isPlaying" :is-spinning="isPlaying || isOnNow" :is-waiting="isChecking" :progress="isPlaying ? progress : liveProgress" :record="record" @press="press" />
 
                 <div class="flex flex-col justify-center">
                     <div class="transition-opacity duration-500" :class="{ 'opacity-0': isChecking }">

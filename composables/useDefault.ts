@@ -1,5 +1,5 @@
 // The live address. Shared links need the full address of their picture, so change it here if the site moves
-export const siteUrl = 'https://kamfolio.netlify.app'
+export const siteUrl = 'https://kamsiyonna.com'
 
 const defaults = {
   empty: {},

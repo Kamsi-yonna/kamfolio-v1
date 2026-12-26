@@ -44,7 +44,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: { crawlLinks: true, routes: ["/"] },
     // While you work on the site, the music page asks the live site what is playing
-    devProxy: { "/api": { target: "https://kamfolio.netlify.app/api", changeOrigin: true } },
+    devProxy: { "/api": { target: "https://kamsiyonna.com/api", changeOrigin: true } },
   },
 
   vite: { plugins: [tailwindcss()] },

@@ -3,7 +3,7 @@
         <h2 class="uppercase text-xs font-semibold text-gray-900 dark:text-gray-400 mb-4 sm:mb-2">FIND ME ON</h2>
         <div class="sm:flex grid grid-cols-1 gap-3 sm:gap-2 text-gray-900 dark:text-gray-400">
             <NuxtLink v-for="link in socialLinks" :key="link.icon"
-                class="flex items-end gap-2 p-4 sm:px-3 border border-gray-800 rounded-xl hover:border-primary hover:text-primary"
+                class="flex items-end gap-2 p-4 sm:px-2.5 border border-gray-800 rounded-xl hover:border-primary hover:text-primary"
                 external target="_blank" :to="link.url">
                 <span class="text-sm">
                     {{ link.name }}
