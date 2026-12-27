@@ -81,21 +81,21 @@ const projects: Project[] = [
         categories: ['webflow', 'UI Development', 'Frontend Development'],
         liveSite: 'https://kam-caroselling.netlify.app/'
     },
-    {
-        imageUrl: '/projects/quicklaw_preview.webp',
-        size: [1280, 639],
-        name: 'Quicklaw',
-        categories: ['Webflow', 'UI Development'],
-        liveSite: 'https://quicklaw.webflow.io/'
-    },
-    {
-        imageUrl: '/projects/retna_preview.webp',
-        size: [1280, 632],
-        name: 'Retna',
-        categories: ['Webflow', 'UI Development'],
-        liveSite: 'https://retna.io/',
-        isCentered: true
-    },
+    // {
+    //     imageUrl: '/projects/quicklaw_preview.webp',
+    //     size: [1280, 639],
+    //     name: 'Quicklaw',
+    //     categories: ['Webflow', 'UI Development'],
+    //     liveSite: 'https://quicklaw.webflow.io/'
+    // },
+    // {
+    //     imageUrl: '/projects/retna_preview.webp',
+    //     size: [1280, 632],
+    //     name: 'Retna',
+    //     categories: ['Webflow', 'UI Development'],
+    //     liveSite: 'https://retna.io/',
+    //     isCentered: true
+    // },
     {
         imageUrl: '/projects/nigerian-mockups_preview.webp',
         size: [1280, 624],
@@ -104,14 +104,14 @@ const projects: Project[] = [
         liveSite: 'https://nigerianmockups.com/',
         isCentered: true
     },
-    {
-        imageUrl: '/projects/lytup_preview.webp',
-        size: [1280, 637],
-        name: 'Lytup',
-        categories: ['Webflow', 'UI Development', 'Frontend Development'],
-        liveSite: 'https://www.lytup.co/',
-        isCentered: true
-    },
+    // {
+    //     imageUrl: '/projects/lytup_preview.webp',
+    //     size: [1280, 637],
+    //     name: 'Lytup',
+    //     categories: ['Webflow', 'UI Development', 'Frontend Development'],
+    //     liveSite: 'https://www.lytup.co/',
+    //     isCentered: true
+    // },
     {
         imageUrl: '/projects/fyree-mag_preview.webp',
         size: [1153, 500],
