@@ -30,6 +30,71 @@ export interface Story {
 
 export const stories: Story[] = [
     {
+        slug: 'koru',
+        name: 'KŌRU',
+        headline: 'Six pots nobody ever made.',
+        intro: 'KŌRU is a ceramic studio I made up. There’s no wheel and no kiln, just six objects, a home page and a page for each one. The hard part was keeping it quiet without making it boring.',
+        description: 'How I designed and built KŌRU, a made-up ceramic studio, with pots that get thrown as you scroll.',
+        facts: [
+            { label: 'Type', value: 'Personal project' },
+            { label: 'Year', value: '2026' },
+            { label: 'My part', value: 'Design and build' },
+            { label: 'Tools', value: 'Figma, Webflow, Nuxt, GSAP' }
+        ],
+        liveSite: 'https://koru-stoneware.netlify.app/',
+        share: '/stories/koru-share.jpg',
+        cover: { src: '/stories/koru-home.webp', alt: 'KŌRU home page, with a fluted vase and a tea bowl in soft sunlight', width: 1600, height: 1000 },
+        brief: {
+            text: [
+                'The brief is a letter from the studio’s founder, who doesn’t exist either. No banners, no pop-ups, no sale badges. People should see the shape and the texture of a piece before anyone asks them to do anything.',
+                'It also said how things should move: slowly, like putting a heavy cup down on wood. I kept going back to that line.'
+            ],
+            quote: 'It should feel like walking into a quiet, sunlit gallery space.'
+        },
+        decisions: [
+            {
+                heading: 'The first version was too short',
+                text: [
+                    'I followed the brief, and the home page came out calm, correct and over in no time. You got to the point and then you left. So I gave it more to walk through: an opening line that darkens as you read it, a shelf, the making of a pot and a look inside the kiln.'
+                ]
+            },
+            {
+                heading: 'Every pot is drawn to scale',
+                text: [
+                    'A photo and a price can’t tell you how big a bowl is. So all six pieces stand on one shelf with a ruler beside them, like an elevation drawing, only for pots. As you scroll, each one grows out of a lump of clay on the wheel while a thin line measures it.'
+                ],
+                image: { src: '/stories/koru-scale.webp', alt: 'Line drawings of the six KŌRU pots on one shelf, with a ruler beside them', width: 1600, height: 750 }
+            },
+            {
+                heading: 'Show the slow part',
+                text: [
+                    'Handmade is easy to say. I wanted people to see the work, so the page goes through it in five steps, from wedging the clay to opening the kiln, and the photo changes as you read.'
+                ],
+                image: { src: '/stories/koru-process.webp', alt: 'The Throw step, with a photo of hands shaping wet clay on a wheel', width: 1600, height: 840 }
+            },
+            {
+                heading: 'One dark room',
+                text: [
+                    'The whole site is linen and sand, except here. You look through the spy hole while a firing cools, and the pots inside shift a little when you move the mouse.'
+                ],
+                image: { src: '/stories/koru-kiln.webp', alt: 'The dark kiln section, with three pots in silhouette against an orange glow', width: 1600, height: 860 }
+            },
+            {
+                heading: 'Webflow first, then Nuxt',
+                text: [
+                    'I drew it in Figma, built it in Webflow with the objects in a CMS, then moved it to Nuxt for the parts that needed code: the wheel, the slow scroll and the glaze that runs over the screen between pages.'
+                ]
+            }
+        ],
+        finished: {
+            heading: 'The finished studio',
+            text: [
+                'You can open all six objects, turn the pots on the shelf and ask about the one you like. Then a small note tells you it’s not for sale. There was nothing to photograph, so I made the pictures in Gemini.'
+            ],
+            image: { src: '/stories/koru-phones.webp', alt: 'KŌRU on a phone: the home page, the Tōru Tea Bowl and the pots drawn to scale', width: 1600, height: 1000 }
+        }
+    },
+    {
         slug: 'fold',
         name: 'FOLD',
         headline: 'A stationery shop that ships nothing.',

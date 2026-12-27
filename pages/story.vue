@@ -58,7 +58,7 @@
 <script setup lang="ts">
 import { stories } from '~/data/stories'
 
-// Opens at /projects/fold and /projects/ulo-obi
+// Opens at /projects/koru, /projects/fold and so on
 definePageMeta({ path: '/projects/:story' })
 
 const route = useRoute()

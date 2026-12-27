@@ -51,6 +51,14 @@ interface Project {
 
 const projects: Project[] = [
     {
+        imageUrl: '/projects/koru_preview.webp',
+        size: [1852, 896],
+        name: 'KŌRU',
+        categories: ['Webflow', 'Nuxt', 'UI Development', 'Frontend Development'],
+        liveSite: 'https://koru-stoneware.netlify.app/',
+        story: '/projects/koru'
+    },
+    {
         imageUrl: '/projects/fold_preview.webp',
         size: [1852, 897],
         name: 'FOLD',
